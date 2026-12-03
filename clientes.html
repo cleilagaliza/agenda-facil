@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes · Agenda Fácil</title>
+  <meta name="description" content="Cadastre e consulte os clientes do seu atendimento.">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-pagina="clientes">
+  <header class="cabecalho">
+    <h1 class="logo">Agenda Fácil</h1>
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Agenda</a></li>
+        <li><a href="novo.html">Novo horário</a></li>
+        <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cartao" aria-labelledby="titulo-cadastro">
+      <h2 id="titulo-cadastro">Cadastrar cliente</h2>
+
+      <form id="form-cliente" class="formulario formulario-duas-colunas" novalidate>
+        <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" maxlength="80" required
+                 placeholder="Ex.: Mariana Costa" autocomplete="off">
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone com DDD</label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" required
+                 placeholder="Ex.: (98) 98765-4321" aria-describedby="dica-telefone" autocomplete="off">
+          <span id="dica-telefone" class="dica">Na lista, o telefone aparece mascarado para proteger o cliente.</span>
+        </div>
+
+        <div class="acoes-formulario">
+          <button id="botao-salvar" type="submit" class="botao">Cadastrar cliente</button>
+        </div>
+      </form>
+    </section>
+
+    <noscript>
+      <p class="mensagem mensagem-erro">Esta página precisa de JavaScript ativado para cadastrar clientes.</p>
+    </noscript>
+  </main>
+
+  <footer class="rodape">
+    <p>Agenda Fácil · Os dados dos seus clientes ficam só neste navegador e não são enviados para nenhum servidor.</p>
+  </footer>
+</body>
+</html>
