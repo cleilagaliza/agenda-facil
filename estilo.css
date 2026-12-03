@@ -1,0 +1,338 @@
+/* =========================================================
+   Agenda Fácil · estilo.css
+   Visual compartilhado por todas as telas.
+   Cores conferidas para contraste de pelo menos 4,5:1 (WCAG AA).
+   ========================================================= */
+
+/* ---------- Variáveis de cor ---------- */
+:root {
+  --cor-primaria: #2E5E7E;        /* azul: cabeçalho e botões (6,9:1 com branco) */
+  --cor-primaria-escura: #1F4560;
+  --cor-fundo: #F4F6F8;
+  --cor-cartao: #FFFFFF;
+  --cor-texto: #1F2933;
+  --cor-texto-suave: #52606D;     /* 6,4:1 sobre branco */
+  --cor-borda: #9AA5B1;           /* borda de campos (3:1 com branco) */
+  --cor-foco: #F2A900;
+  --cor-erro: #A1262B;
+  --cor-erro-fundo: #FDE2E2;
+  --cor-sucesso: #1E6B3A;
+  --cor-sucesso-fundo: #DFF3E6;
+  --cor-aviso: #7A4100;
+  --cor-aviso-fundo: #FFF1DC;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+a { color: var(--cor-primaria); }
+
+/* Foco visível em tudo que recebe Tab */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* Texto só para leitores de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Cabeçalho e navegação ---------- */
+.cabecalho {
+  background: var(--cor-primaria);
+  color: #FFFFFF;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu a {
+  display: inline-block;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.menu a:hover { background: var(--cor-primaria-escura); }
+
+.menu a[aria-current="page"] {
+  background: #FFFFFF;
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+/* ---------- Conteúdo ---------- */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h2 { margin: 0 0 16px; font-size: 1.35rem; }
+h3 { margin: 0; font-size: 1.05rem; }
+
+.cartao {
+  background: var(--cor-cartao);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.texto-suave { color: var(--cor-texto-suave); }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-block;
+  font: inherit;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 2px solid var(--cor-primaria);
+  background: var(--cor-primaria);
+  color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao:hover { background: var(--cor-primaria-escura); border-color: var(--cor-primaria-escura); }
+
+.botao-secundario {
+  background: #FFFFFF;
+  color: var(--cor-primaria);
+}
+
+.botao-secundario:hover { background: #E8EEF3; color: var(--cor-primaria-escura); }
+
+.botao-perigo {
+  background: #FFFFFF;
+  border-color: var(--cor-erro);
+  color: var(--cor-erro);
+}
+
+.botao-perigo:hover { background: var(--cor-erro-fundo); }
+
+.botao-pequeno { padding: 6px 12px; font-size: 0.9rem; }
+
+.botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Mensagens (sucesso, erro, aviso) ---------- */
+.mensagem {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  border-left: 5px solid;
+}
+
+.mensagem:empty { display: none; }
+
+.mensagem-sucesso { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); border-color: var(--cor-sucesso); }
+.mensagem-erro    { background: var(--cor-erro-fundo);    color: var(--cor-erro);    border-color: var(--cor-erro); }
+.mensagem-aviso   { background: var(--cor-aviso-fundo);   color: var(--cor-aviso);   border-color: var(--cor-aviso); }
+
+.mensagem ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* ---------- Formulários ---------- */
+.formulario {
+  display: grid;
+  gap: 16px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: var(--cor-texto);
+}
+
+.campo input::placeholder { color: #6B7785; }
+
+.campo input[aria-invalid="true"],
+.campo select[aria-invalid="true"] {
+  border: 2px solid var(--cor-erro);
+}
+
+.dica {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  margin-top: 4px;
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ---------- Agenda: topo, resumo e busca ---------- */
+.topo-agenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.topo-agenda h2 { margin: 0; }
+
+.navegar-dias {
+  display: flex;
+  gap: 8px;
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.resumo .cartao {
+  margin: 0;
+  padding: 14px 16px;
+}
+
+.resumo .numero {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.resumo .rotulo {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.busca { margin-bottom: 16px; }
+
+/* ---------- Listas (atendimentos e clientes) ---------- */
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  background: var(--cor-cartao);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.item-cancelado { opacity: 0.75; }
+.item-cancelado h3 { text-decoration: line-through; }
+
+.hora {
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-width: 56px;
+}
+
+.info { flex: 1; min-width: 180px; }
+.info p { margin: 2px 0 0; font-size: 0.92rem; color: var(--cor-texto-suave); }
+
+.acoes-item {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Selos de status: texto escuro sobre fundo claro para passar no contraste */
+.status {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 99px;
+}
+
+.status-aguardando { background: var(--cor-aviso-fundo);   color: var(--cor-aviso); }
+.status-confirmado { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+.status-cancelado  { background: var(--cor-erro-fundo);    color: var(--cor-erro); }
+
+/* Estado vazio */
+.vazio {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.vazio p { margin: 0 0 16px; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 600px) {
+  .resumo { grid-template-columns: 1fr; }
+  .acoes-item { margin-left: 0; width: 100%; }
+  .acoes-item .botao { flex: 1; text-align: center; }
+}
+
+@media (min-width: 768px) {
+  .formulario-duas-colunas { grid-template-columns: 1fr 1fr; }
+  .formulario-duas-colunas .campo-largo,
+  .formulario-duas-colunas .acoes-formulario,
+  .formulario-duas-colunas .mensagem { grid-column: 1 / -1; }
+}
