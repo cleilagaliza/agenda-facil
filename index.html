@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda do dia · Agenda Fácil</title>
+  <meta name="description" content="Agenda Fácil: organize clientes e horários do seu atendimento. Os dados dos seus clientes ficam só no seu navegador.">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-pagina="agenda">
+  <header class="cabecalho">
+    <h1 class="logo">Agenda Fácil</h1>
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Agenda</a></li>
+        <li><a href="novo.html">Novo horário</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+    <div class="topo-agenda">
+      <h2 id="titulo-dia">Agenda do dia</h2>
+      <div class="navegar-dias" role="group" aria-label="Escolher o dia">
+        <button id="dia-anterior" type="button" class="botao botao-secundario botao-pequeno" aria-label="Dia anterior">&larr; Anterior</button>
+        <button id="dia-hoje" type="button" class="botao botao-secundario botao-pequeno">Hoje</button>
+        <button id="dia-seguinte" type="button" class="botao botao-secundario botao-pequeno" aria-label="Próximo dia">Próximo &rarr;</button>
+      </div>
+    </div>
+
+    <section class="resumo" aria-label="Resumo do dia">
+      <div class="cartao">
+        <span id="total-atendimentos" class="numero">0</span>
+        <span class="rotulo">atendimentos</span>
+      </div>
+      <div class="cartao">
+        <span id="total-previsto" class="numero">R$ 0,00</span>
+        <span class="rotulo">previsto no dia</span>
+      </div>
+    </section>
+
+    <div class="campo busca">
+      <label for="busca">Buscar na agenda do dia</label>
+      <input id="busca" type="search" placeholder="Nome do cliente ou serviço" autocomplete="off">
+    </div>
+
+    <ul id="lista-atendimentos" class="lista" aria-label="Atendimentos do dia"></ul>
+
+    <div id="estado-vazio" class="cartao vazio" hidden>
+      <p id="texto-vazio">Nenhum atendimento marcado para este dia.</p>
+    </div>
+
+    <p><a id="link-novo" class="botao" href="novo.html">+ Novo horário</a></p>
+
+    <noscript>
+      <p class="mensagem mensagem-erro">Esta página precisa de JavaScript ativado para mostrar a agenda.</p>
+    </noscript>
+  </main>
+
+  <footer class="rodape">
+    <p>Agenda Fácil · Os dados dos seus clientes ficam só neste navegador e não são enviados para nenhum servidor.</p>
+  </footer>
+</body>
+</html>
