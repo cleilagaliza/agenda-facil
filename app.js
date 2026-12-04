@@ -3,10 +3,10 @@
    Toda a lógica do sistema. Os dados ficam no localStorage
    do navegador (nada é enviado para servidores).
 
-   Requisitos atendidos nesta sprint (S3):
-   RF01 cadastrar cliente      · RF03 agendar atendimento
-   RF04 ver a agenda do dia    · RF05 cancelar atendimento
-   Planejados para a entrega final: RF02 listar clientes e RF06 confirmar atendimento.
+   Requisitos essenciais atendidos (entrega final):
+   RF01 cadastrar cliente      · RF02 listar clientes
+   RF03 agendar atendimento    · RF04 ver a agenda do dia
+   RF05 cancelar atendimento   · RF06 confirmar atendimento
    ========================================================= */
 
 "use strict";
@@ -153,7 +153,7 @@ function marcarCampo(campo, invalido) {
   }
 }
 
-/* ---------- 4. Tela Agenda do dia (index.html) · RF04, RF05 ---------- */
+/* ---------- 4. Tela Agenda do dia (index.html) · RF04, RF05, RF06 ---------- */
 
 function iniciarAgenda() {
   const areaMensagem = document.getElementById("mensagem");
@@ -209,6 +209,13 @@ function iniciarAgenda() {
     return atendimento;
   }
 
+  // RF06: confirmar atendimento
+  function confirmar(id, nomeCliente, hora) {
+    mudarStatus(id, "confirmado");
+    mostrarMensagem(areaMensagem, "Atendimento de " + nomeCliente + " às " + hora + " confirmado.", "sucesso");
+    desenhar();
+  }
+
   // RF05: cancelar atendimento (pede confirmação antes, para evitar engano)
   function cancelar(id, nomeCliente, hora) {
     const certeza = window.confirm("Cancelar o atendimento de " + nomeCliente + " às " + hora + "?");
@@ -238,12 +245,24 @@ function iniciarAgenda() {
     info.appendChild(detalhe);
 
     const status = document.createElement("span");
-    const nomesStatus = { aguardando: "Agendado", cancelado: "Cancelado" };
+    const nomesStatus = { aguardando: "Aguardando", confirmado: "Confirmado", cancelado: "Cancelado" };
     status.className = "status status-" + atendimento.status;
     status.textContent = nomesStatus[atendimento.status];
 
     const acoes = document.createElement("div");
     acoes.className = "acoes-item";
+
+    if (atendimento.status === "aguardando") {
+      const botaoConfirmar = document.createElement("button");
+      botaoConfirmar.type = "button";
+      botaoConfirmar.className = "botao botao-secundario botao-pequeno";
+      botaoConfirmar.textContent = "Confirmar";
+      botaoConfirmar.setAttribute("aria-label", "Confirmar atendimento de " + nomeCliente + " às " + atendimento.hora);
+      botaoConfirmar.addEventListener("click", function () {
+        confirmar(atendimento.id, nomeCliente, atendimento.hora);
+      });
+      acoes.appendChild(botaoConfirmar);
+    }
 
     if (atendimento.status !== "cancelado") {
       const botaoCancelar = document.createElement("button");
@@ -276,8 +295,10 @@ function iniciarAgenda() {
 
     // Resumo do dia (cancelados não contam)
     const ativos = doDia.filter(function (a) { return a.status !== "cancelado"; });
+    const confirmados = ativos.filter(function (a) { return a.status === "confirmado"; });
     const previsto = ativos.reduce(function (soma, a) { return soma + a.valor; }, 0);
     document.getElementById("total-atendimentos").textContent = ativos.length;
+    document.getElementById("total-confirmados").textContent = confirmados.length;
     document.getElementById("total-previsto").textContent = formatarMoeda(previsto);
 
     // Filtro da busca (nome do cliente ou serviço)
@@ -419,19 +440,66 @@ function iniciarNovoHorario() {
   });
 }
 
-/* ---------- 6. Tela Clientes (clientes.html) · RF01 ---------- */
+/* ---------- 6. Tela Clientes (clientes.html) · RF01, RF02 ---------- */
 
 function iniciarClientes() {
   const formulario = document.getElementById("form-cliente");
   const areaMensagem = document.getElementById("mensagem");
   const campoNome = document.getElementById("nome");
   const campoTelefone = document.getElementById("telefone");
+  const lista = document.getElementById("lista-clientes");
+  const areaVazio = document.getElementById("estado-vazio");
+  const contador = document.getElementById("contador-clientes");
   const botaoSalvar = document.getElementById("botao-salvar");
 
   if (!armazenamentoDisponivel()) {
     mostrarMensagem(areaMensagem, "Não foi possível acessar os dados salvos neste navegador. Saia do modo privado ou libere o armazenamento do site e recarregue a página.", "erro");
     botaoSalvar.disabled = true;
     return;
+  }
+
+  // RF02: lista os clientes em ordem alfabética
+  function desenhar() {
+    const clientes = lerLista(CHAVE_CLIENTES).sort(function (a, b) { return a.nome.localeCompare(b.nome); });
+    const atendimentos = lerLista(CHAVE_ATENDIMENTOS);
+    const hoje = hojeISO();
+
+    contador.textContent = "(" + clientes.length + ")";
+    lista.textContent = "";
+
+    clientes.forEach(function (cliente) {
+      const proximos = atendimentos.filter(function (a) {
+        return a.clienteId === cliente.id && a.status !== "cancelado" && a.data >= hoje;
+      }).length;
+
+      const item = document.createElement("li");
+      item.className = "item";
+
+      const info = document.createElement("div");
+      info.className = "info";
+      const nome = document.createElement("h3");
+      nome.textContent = cliente.nome;
+      const detalhe = document.createElement("p");
+      detalhe.textContent = mascararTelefone(cliente.telefone) + " · " +
+        (proximos === 1 ? "1 atendimento marcado" : proximos + " atendimentos marcados");
+      info.appendChild(nome);
+      info.appendChild(detalhe);
+
+      const acoes = document.createElement("div");
+      acoes.className = "acoes-item";
+      const agendar = document.createElement("a");
+      agendar.className = "botao botao-secundario botao-pequeno";
+      agendar.href = "novo.html?cliente=" + encodeURIComponent(cliente.id);
+      agendar.textContent = "Agendar";
+      agendar.setAttribute("aria-label", "Agendar horário para " + cliente.nome);
+      acoes.appendChild(agendar);
+
+      item.appendChild(info);
+      item.appendChild(acoes);
+      lista.appendChild(item);
+    });
+
+    areaVazio.hidden = clientes.length > 0;
   }
 
   // RF01: cadastrar cliente
@@ -470,9 +538,12 @@ function iniciarClientes() {
     salvarLista(CHAVE_CLIENTES, clientes);
 
     formulario.reset();
-    mostrarMensagem(areaMensagem, "Cliente " + nome + " cadastrado. Ele já aparece na lista de clientes do Novo horário.", "sucesso");
+    mostrarMensagem(areaMensagem, "Cliente " + nome + " cadastrado.", "sucesso");
     campoNome.focus();
+    desenhar();
   });
+
+  desenhar();
 }
 
 /* ---------- 7. Início: cada página chama a sua função ---------- */
