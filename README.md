@@ -10,28 +10,28 @@ Projeto da disciplina **Desenvolvimento de Sistemas Web (EECP0036)** · UFMA · 
 Profissionais autônomos costumam marcar horários pelo WhatsApp e anotar num caderno.
 Com isso, acontecem horários duplicados, esquecimentos e falta de controle do quanto vão receber no dia.
 
-## O que o sistema faz (sprint 3)
+## O que o sistema faz (versão 1.0, entrega final)
 
-Nesta sprint, 4 dos 6 requisitos essenciais estão funcionando (meta da S3: 60%).
-
+Os 6 requisitos essenciais estão funcionando (100%).
 
 | RF | Descrição | Tela | Situação |
 |----|-----------|------|----------|
 | RF01 | Cadastrar cliente (nome e telefone) | Clientes | funcionando |
-| RF02 | Listar clientes cadastrados | Clientes | entrega final |
+| RF02 | Listar clientes cadastrados | Clientes | funcionando |
 | RF03 | Agendar atendimento (cliente, serviço, data, horário e valor) | Novo horário | funcionando |
 | RF04 | Ver a agenda do dia, com resumo e busca | Agenda | funcionando |
 | RF05 | Cancelar atendimento, com confirmação | Agenda | funcionando |
-| RF06 | Confirmar atendimento | Agenda | entrega final |
+| RF06 | Confirmar atendimento | Agenda | funcionando |
 
-Validações: campos obrigatórios, telefone com DDD, telefone repetido, valor maior que zero,
-data passada e dois atendimentos no mesmo dia e horário.
+Validações e casos de borda: campos obrigatórios, telefone com DDD, telefone repetido, valor maior que zero,
+data passada, dois atendimentos no mesmo dia e horário, lista vazia (mensagem em vez de tela em branco) e armazenamento indisponível ou corrompido (aviso na tela, sem travar).
 
 ## Como usar
 
 1. Baixe ou clone este repositório.
 2. Abra o arquivo `index.html` no navegador (Chrome, Edge ou Firefox).
 3. Cadastre um cliente em **Clientes** e depois agende um horário em **Novo horário**.
+4. Na **Agenda**, confirme ou cancele os atendimentos do dia.
 
 Não é preciso instalar nada.
 
@@ -39,6 +39,7 @@ Não é preciso instalar nada.
 
 - HTML, CSS e JavaScript puro, sem bibliotecas.
 - Os dados ficam no **localStorage** do navegador. Nada é enviado para servidores.
+- Por que localStorage: o sistema é usado por uma única profissional, no próprio aparelho, e funciona sem internet e sem custo de servidor. A limitação é que os dados não passam de um aparelho para outro.
 
 ## Segurança e privacidade
 
@@ -64,6 +65,10 @@ clientes.html  tela Clientes
 estilo.css     visual de todas as telas
 app.js         toda a lógica do sistema
 ```
+
+## Versão
+
+- **v1.0** (entrega final): os 6 requisitos essenciais funcionando.
 
 ## Uso de IA
 
