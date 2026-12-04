@@ -233,7 +233,7 @@ h3 { margin: 0; font-size: 1.05rem; }
 
 .resumo {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin-bottom: 20px;
 }
