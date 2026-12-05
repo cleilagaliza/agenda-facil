@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurações · Agenda Fácil</title>
+  <meta name="description" content="Defina seu horário de funcionamento, cadastre ausências e faça backup dos seus dados.">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-pagina="configuracoes">
+  <header class="cabecalho">
+    <h1 class="logo">Agenda Fácil</h1>
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Agenda</a></li>
+        <li><a href="novo.html">Novo horário</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="configuracoes.html" aria-current="page">Configurações</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+    <section class="cartao" aria-labelledby="titulo-horarios">
+      <h2 id="titulo-horarios">Horário de funcionamento</h2>
+      <p class="texto-suave">Marque os dias em que você atende e o horário de cada um. Só é possível agendar dentro desses horários.</p>
+
+      <form id="form-horarios" novalidate>
+        <div class="tabela-rolagem">
+          <table class="tabela-horarios">
+            <thead>
+              <tr><th scope="col">Dia</th><th scope="col">Atende?</th><th scope="col">Início</th><th scope="col">Fim</th></tr>
+            </thead>
+            <tbody id="dias-semana"></tbody>
+          </table>
+        </div>
+        <p><button type="submit" class="botao">Salvar horário</button></p>
+      </form>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-ausencias">
+      <h2 id="titulo-ausencias">Ausências e férias</h2>
+      <p class="texto-suave">Bloqueie dias em que você não vai atender, como férias, feriados ou compromissos. Feriados só ficam bloqueados se você cadastrar aqui.</p>
+
+      <form id="form-ausencia" class="formulario formulario-tres-colunas" novalidate>
+        <div class="campo">
+          <label for="ausencia-inicio">De</label>
+          <input id="ausencia-inicio" name="inicio" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="ausencia-fim">Até</label>
+          <input id="ausencia-fim" name="fim" type="date" aria-describedby="dica-fim">
+          <span id="dica-fim" class="dica">Deixe vazio para um dia só.</span>
+        </div>
+        <div class="campo">
+          <label for="ausencia-motivo">Motivo (opcional)</label>
+          <input id="ausencia-motivo" name="motivo" type="text" maxlength="60" placeholder="Ex.: férias" autocomplete="off">
+        </div>
+        <div class="acoes-formulario">
+          <button type="submit" class="botao">Cadastrar ausência</button>
+        </div>
+      </form>
+
+      <ul id="lista-ausencias" class="lista lista-espacada"></ul>
+      <p id="ausencias-vazio" class="texto-suave" hidden>Nenhuma ausência cadastrada.</p>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-backup">
+      <h2 id="titulo-backup">Backup dos dados</h2>
+      <p>Seus dados ficam só neste navegador. Se você limpar o navegador ou trocar de aparelho, eles se perdem. Faça um backup de vez em quando.</p>
+      <p class="mensagem mensagem-aviso"><strong>Atenção:</strong> o arquivo de backup contém o nome e o telefone dos seus clientes. Guarde em local seguro, só seu, e não envie para outras pessoas.</p>
+
+      <p><button id="botao-exportar" type="button" class="botao">Baixar backup</button></p>
+
+      <div class="campo">
+        <label for="arquivo-backup">Restaurar um backup (arquivo .json)</label>
+        <input id="arquivo-backup" type="file" accept=".json,application/json" aria-describedby="dica-backup">
+        <span id="dica-backup" class="dica">Restaurar substitui todos os dados atuais deste navegador.</span>
+      </div>
+      <p><button id="botao-importar" type="button" class="botao botao-secundario">Restaurar backup</button></p>
+    </section>
+
+    <noscript>
+      <p class="mensagem mensagem-erro">Esta página precisa de JavaScript ativado para funcionar.</p>
+    </noscript>
+  </main>
+
+  <footer class="rodape">
+    <p>Agenda Fácil · Os dados dos seus clientes ficam só neste navegador e não são enviados para nenhum servidor.</p>
+  </footer>
+</body>
+</html>
