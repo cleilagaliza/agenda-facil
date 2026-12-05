@@ -336,3 +336,64 @@ h3 { margin: 0; font-size: 1.05rem; }
   .formulario-duas-colunas .acoes-formulario,
   .formulario-duas-colunas .mensagem { grid-column: 1 / -1; }
 }
+
+/* ---------- Serviços no agendamento ---------- */
+.grupo-servicos {
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 0;
+}
+
+.grupo-servicos legend { font-weight: 600; padding: 0 4px; }
+.grupo-servicos[aria-invalid="true"] { border: 2px solid var(--cor-erro); }
+
+.opcao-servico {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.opcao-servico input { width: 20px; height: 20px; }
+
+.resumo-servicos {
+  margin: 0;
+  font-weight: 600;
+  color: var(--cor-primaria);
+}
+
+/* ---------- Configurações ---------- */
+.tabela-rolagem { overflow-x: auto; }
+
+.tabela-horarios {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.tabela-horarios th,
+.tabela-horarios td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #E4E7EB;
+}
+
+.tabela-horarios th[scope="row"] { text-transform: capitalize; }
+
+.tabela-horarios input[type="time"] {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.tabela-horarios input[aria-invalid="true"] { border: 2px solid var(--cor-erro); }
+
+.lista-espacada { margin-top: 16px; }
+
+@media (min-width: 768px) {
+  .formulario-tres-colunas { grid-template-columns: 1fr 1fr 1fr; }
+  .formulario-tres-colunas .acoes-formulario,
+  .formulario-tres-colunas .mensagem { grid-column: 1 / -1; }
+}
