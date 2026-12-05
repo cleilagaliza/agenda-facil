@@ -3,7 +3,7 @@
 Agenda de atendimentos para profissionais autônomos (manicure, cabeleireira, personal, aulas particulares e outros).
 Projeto da disciplina **Desenvolvimento de Sistemas Web (EECP0036)** · UFMA · Turma 24N12 · 2026.2 · Prof. Renan Sousa Freire.
 
-**Autora:** Cleila Monteiro
+**Autora:** Cleila Monteiro Dutra Galiza
 
 ## O problema
 
