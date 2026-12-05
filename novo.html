@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Novo horário · Agenda Fácil</title>
-  <meta name="description" content="Agende um novo atendimento escolhendo o cliente, o serviço, a data, o horário e o valor.">
+  <meta name="description" content="Agende um atendimento escolhendo o cliente, um ou mais serviços, a data e o horário.">
   <link rel="stylesheet" href="estilo.css">
   <script src="app.js" defer></script>
 </head>
@@ -16,6 +16,8 @@
         <li><a href="index.html">Agenda</a></li>
         <li><a href="novo.html" aria-current="page">Novo horário</a></li>
         <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="configuracoes.html">Configurações</a></li>
       </ul>
     </nav>
   </header>
@@ -35,11 +37,11 @@
           <span class="dica">O cliente não está na lista? <a href="clientes.html">Cadastre aqui</a>.</span>
         </div>
 
-        <div class="campo campo-largo">
-          <label for="servico">Serviço</label>
-          <input id="servico" name="servico" type="text" maxlength="60" required
-                 placeholder="Ex.: manicure e pedicure" autocomplete="off">
-        </div>
+        <fieldset id="lista-servicos" class="campo campo-largo grupo-servicos" tabindex="-1">
+          <legend>Serviços (marque um ou mais)</legend>
+        </fieldset>
+
+        <p id="resumo-servicos" class="resumo-servicos campo-largo" aria-live="polite">Nenhum serviço escolhido.</p>
 
         <div class="campo">
           <label for="data">Data</label>
@@ -47,15 +49,8 @@
         </div>
 
         <div class="campo">
-          <label for="hora">Horário</label>
+          <label for="hora">Horário de início</label>
           <input id="hora" name="hora" type="time" step="300" required>
-        </div>
-
-        <div class="campo">
-          <label for="valor">Valor (R$)</label>
-          <input id="valor" name="valor" type="text" inputmode="decimal" required
-                 placeholder="Ex.: 35,00" aria-describedby="dica-valor">
-          <span id="dica-valor" class="dica">Use vírgula para os centavos.</span>
         </div>
 
         <div class="acoes-formulario">
@@ -66,7 +61,7 @@
     </section>
 
     <noscript>
-      <p class="mensagem mensagem-erro">Esta página precisa de JavaScript ativado para agendar horários.</p>
+      <p class="mensagem mensagem-erro">Esta página precisa de JavaScript ativado para funcionar.</p>
     </noscript>
   </main>
 
