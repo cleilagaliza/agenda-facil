@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serviços · Agenda Fácil</title>
+  <meta name="description" content="Cadastre os serviços que você oferece, com duração e preço.">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-pagina="servicos">
+  <header class="cabecalho">
+    <h1 class="logo">Agenda Fácil</h1>
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Agenda</a></li>
+        <li><a href="novo.html">Novo horário</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="servicos.html" aria-current="page">Serviços</a></li>
+        <li><a href="configuracoes.html">Configurações</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cartao" aria-labelledby="titulo-cadastro">
+      <h2 id="titulo-cadastro">Cadastrar serviço</h2>
+
+      <form id="form-servico" class="formulario formulario-tres-colunas" novalidate>
+        <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+        <div class="campo">
+          <label for="nome-servico">Nome do serviço</label>
+          <input id="nome-servico" name="nome" type="text" maxlength="60" required
+                 placeholder="Ex.: Manicure" autocomplete="off">
+        </div>
+
+        <div class="campo">
+          <label for="duracao">Duração (minutos)</label>
+          <input id="duracao" name="duracao" type="number" min="5" max="600" step="5" required
+                 placeholder="Ex.: 40" inputmode="numeric">
+        </div>
+
+        <div class="campo">
+          <label for="preco">Preço (R$)</label>
+          <input id="preco" name="preco" type="text" inputmode="decimal" required
+                 placeholder="Ex.: 35,00" aria-describedby="dica-preco">
+          <span id="dica-preco" class="dica">Use vírgula para os centavos.</span>
+        </div>
+
+        <div class="acoes-formulario">
+          <button id="botao-salvar" type="submit" class="botao">Cadastrar serviço</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Serviços cadastrados <span id="contador-servicos" class="texto-suave">(0)</span></h2>
+
+      <ul id="lista-servicos" class="lista"></ul>
+
+      <div id="estado-vazio" class="cartao vazio" hidden>
+        <p>Você ainda não cadastrou serviços. Cadastre o primeiro para poder agendar horários.</p>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="mensagem mensagem-erro">Esta página precisa de JavaScript ativado para funcionar.</p>
+    </noscript>
+  </main>
+
+  <footer class="rodape">
+    <p>Agenda Fácil · Os dados dos seus clientes ficam só neste navegador e não são enviados para nenhum servidor.</p>
+  </footer>
+</body>
+</html>
